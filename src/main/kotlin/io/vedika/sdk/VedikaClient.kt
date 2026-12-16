@@ -33,7 +33,7 @@ import java.util.concurrent.TimeUnit
  * ```
  *
  * First deliverable scope: the Vastu
- * domain only, not the full 23-domain surface `sdks/flutter` covers. New
+ * domain only, not the full 23-domain surface the Flutter SDK covers. New
  * domains get their own `*Service` class alongside [VastuService], exposed
  * as a new `val` here — this class's own shape (construction, origin policy,
  * `get`/`post` primitives, response handling) does not need to change to
@@ -46,7 +46,7 @@ class VedikaClient @JvmOverloads constructor(
     allowInsecureHttp: Boolean = false,
 ) {
     companion object {
-        private const val SDK_VERSION = "vedika-android/2.0.0"
+        private const val SDK_VERSION = "vedika-android/2.0.1"
         private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
 
         /**

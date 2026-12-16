@@ -1,17 +1,17 @@
 {
   "formatVersion": 1,
-  "compiler": "typescript 5.9.3; ES2020/CommonJS",
+  "compiler": "typescript 5.9.3; ES2020/CommonJS; esbuild 0.28.2 minify",
   "sources": {
-    "scripts/sdks/package-vastu-native-runtime.mjs": "9f5cb17846743c8fa4c78ca770765ac7d2f0457b7e389595884d8dc218501da9",
-    "web/vedika-public/js/vastu/ar-overlay.js": "679df75ca64968485637f936509ac6356c8b97172ceaa8ce641b0c6aa230f9a6",
-    "web/vedika-public/js/vastu/heading-provider.js": "0d8a43814b9fcbea98a28e2f1f02fa50d63034d7fbcf61047ffac9f4ba5388b7",
-    "web/vedika-public/js/vastu/hud-mandala.png": "12b1e9d6d7a1a842f3918232f057ac6b3e78e35d5c09df80ce8078d5233f73a1",
-    "web/vedika-public/js/vastu/native-bridge.js": "b378a93bd04353931bdaa56bcac745624794a6954d1f7de6228f18f034ef3908",
-    "web/vedika-public/js/vastu/widget-locales.js": "dafbef1f2e97e1d543d299a5a517595840be2b4ac812470b9b384711d335ec47"
+    "package-vastu-native-runtime.mjs": "b75c88a38d25d830972b6e2cdd4e205b1b2c7436293a28969c4b237657d5711d",
+    "ar-overlay.js": "679df75ca64968485637f936509ac6356c8b97172ceaa8ce641b0c6aa230f9a6",
+    "heading-provider.js": "a2d7094004df39fae255c968346081869e3d5f334b10b474bdeb9006141c903f",
+    "hud-mandala.png": "12b1e9d6d7a1a842f3918232f057ac6b3e78e35d5c09df80ce8078d5233f73a1",
+    "native-bridge.js": "b378a93bd04353931bdaa56bcac745624794a6954d1f7de6228f18f034ef3908",
+    "widget-locales.js": "dafbef1f2e97e1d543d299a5a517595840be2b4ac812470b9b384711d335ec47"
   },
   "files": {
     "hud-mandala.png": "12b1e9d6d7a1a842f3918232f057ac6b3e78e35d5c09df80ce8078d5233f73a1",
     "index.html": "784f332a411931cb35b8ba51312883725e4637129b9e25955c446fd63152d015",
-    "runtime.js": "67433c3b834d7621356382cde91b5a8ff77e700005b66ca148c362e83281bedb"
+    "runtime.js": "5bb10837098aeb48a4911f73e25d7509d7d358256e3a0d6772c5b23cc344718b"
   }
 }

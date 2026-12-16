@@ -58,7 +58,7 @@ class VastuRuntimeBundleTest {
         val js = String(resource("runtime.js"), Charsets.UTF_8)
         assertTrue(
             "the heading request must carry the key as Authorization: Bearer",
-            js.contains("Authorization: `Bearer \${apiKey}`")
+            Regex("""Authorization:\s*`Bearer \$\{[\w$]+\}`""").containsMatchIn(js)
         )
         assertFalse(
             "the runtime must not send the legacy x-api-key header",

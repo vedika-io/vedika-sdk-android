@@ -4180,10 +4180,6 @@ data class VastuArCaptureMergeDataPairResidualsItem(val raw: JSONObject) {
 }
 
 data class VastuArCaptureMergeDataPricing(val raw: JSONObject) {
-    val attributableCostUsd: String
-        get() = raw.getString("attributableCostUsd")
-    val markupMultiplier: Int
-        get() = raw.getInt("markupMultiplier")
     val computedPriceUsd: String
         get() = raw.getString("computedPriceUsd")
     val settledChargeUsd: String
@@ -5181,6 +5177,17 @@ data class VastuDetailedFloorPlanAuditDataNotAssessedItem(val raw: JSONObject) {
         get() = raw.getBoolean("graded")
 }
 
+data class VastuDetailedFloorPlanAuditDataGradedAsItem(val raw: JSONObject) {
+    val roomType: String
+        get() = raw.getString("roomType")
+    val zone: String
+        get() = raw.getString("zone")
+    val gradedAs: String
+        get() = raw.getString("gradedAs")
+    val basis: String
+        get() = raw.getString("basis")
+}
+
 data class VastuDetailedFloorPlanAuditDataReceipt(val raw: JSONObject) {
     val format: String
         get() = raw.getString("format")
@@ -5341,6 +5348,17 @@ data class VastuFloorPlanAuditDataNotAssessedItem(val raw: JSONObject) {
         get() = raw.getString("reason")
     val graded: Boolean
         get() = raw.getBoolean("graded")
+}
+
+data class VastuFloorPlanAuditDataGradedAsItem(val raw: JSONObject) {
+    val roomType: String
+        get() = raw.getString("roomType")
+    val zone: String
+        get() = raw.getString("zone")
+    val gradedAs: String
+        get() = raw.getString("gradedAs")
+    val basis: String
+        get() = raw.getString("basis")
 }
 
 data class VastuFloorPlanAuditDataReceipt(val raw: JSONObject) {
@@ -5654,6 +5672,8 @@ data class VastuPlanAuditDataRoomByRoomItem(val raw: JSONObject) {
         get() = if (!raw.has("zoneConflict") || raw.isNull("zoneConflict")) null else raw.getBoolean("zoneConflict")
     val mappedItems: List<VastuPlanAuditDataRoomByRoomItemMappedItemsItem>?
         get() = if (!raw.has("mappedItems") || raw.isNull("mappedItems")) null else List(raw.getJSONArray("mappedItems").length()) { index0 -> VastuPlanAuditDataRoomByRoomItemMappedItemsItem((raw.getJSONArray("mappedItems").get(index0) as JSONObject)) }
+    val classifiedAs: String?
+        get() = if (!raw.has("classifiedAs") || raw.isNull("classifiedAs")) null else raw.getString("classifiedAs")
 }
 
 data class VastuPlanAuditDataDefectsItemMappedItemsItem(val raw: JSONObject) {
@@ -6030,6 +6050,13 @@ data class VastuPlanImportDataDimensionsItem(val raw: JSONObject) {
         get() = raw.getDouble("confidence")
 }
 
+data class VastuPlanImportDataWarningsItem(val raw: JSONObject) {
+    val code: String
+        get() = raw.getString("code")
+    val message: String
+        get() = raw.getString("message")
+}
+
 data class VastuPlanImportDataNeedsReviewItem(val raw: JSONObject) {
     val field: String
         get() = raw.getString("field")
@@ -6067,14 +6094,6 @@ data class VastuPlanImportDataUsage(val raw: JSONObject) {
 data class VastuPlanImportDataPricing(val raw: JSONObject) {
     val currency: String
         get() = raw.getString("currency")
-    val attributableCost: String
-        get() = raw.getString("attributableCost")
-    val modelCost: String
-        get() = raw.getString("modelCost")
-    val computeCost: String
-        get() = raw.getString("computeCost")
-    val markup: Int
-        get() = raw.getInt("markup")
     val price: String
         get() = raw.getString("price")
     val unit: String
@@ -6083,8 +6102,6 @@ data class VastuPlanImportDataPricing(val raw: JSONObject) {
         get() = raw.getString("walletRounding")
     val computedPrice: String
         get() = raw.getString("computedPrice")
-    val deliveryCost: String
-        get() = raw.getString("deliveryCost")
 }
 
 data class VastuPlanImportDxfDataPlanPlot(val raw: JSONObject) {
@@ -6217,6 +6234,47 @@ data class VastuPlanImportDxfDataReviewReasonsItem(val raw: JSONObject) {
         get() = if (!raw.has("id") || raw.isNull("id")) null else raw.getString("id")
     val reason: String
         get() = raw.getString("reason")
+}
+
+data class VastuPlanImportDxfDataStoreysItemBounds(val raw: JSONObject) {
+    val minX: Double
+        get() = raw.getDouble("minX")
+    val minY: Double
+        get() = raw.getDouble("minY")
+    val maxX: Double
+        get() = raw.getDouble("maxX")
+    val maxY: Double
+        get() = raw.getDouble("maxY")
+}
+
+data class VastuPlanImportDxfDataStoreysItem(val raw: JSONObject) {
+    val index: Int
+        get() = raw.getInt("index")
+    val label: String
+        get() = raw.getString("label")
+    val roomCount: Int
+        get() = raw.getInt("roomCount")
+    val bounds: VastuPlanImportDxfDataStoreysItemBounds
+        get() = VastuPlanImportDxfDataStoreysItemBounds(raw.getJSONObject("bounds"))
+}
+
+data class VastuPlanImportDxfDataWarningsItem(val raw: JSONObject) {
+    val code: String
+        get() = raw.getString("code")
+    val roomId: String?
+        get() = if (!raw.has("roomId") || raw.isNull("roomId")) null else raw.getString("roomId")
+    val name: String?
+        get() = if (!raw.has("name") || raw.isNull("name")) null else raw.getString("name")
+    val severity: String?
+        get() = if (!raw.has("severity") || raw.isNull("severity")) null else raw.getString("severity")
+    val storey: String?
+        get() = if (!raw.has("storey") || raw.isNull("storey")) null else raw.getString("storey")
+    val index: Int?
+        get() = if (!raw.has("index") || raw.isNull("index")) null else raw.getInt("index")
+    val suggestedTrueNorthDeg: Double?
+        get() = if (!raw.has("suggestedTrueNorthDeg") || raw.isNull("suggestedTrueNorthDeg")) null else raw.getDouble("suggestedTrueNorthDeg")
+    val detail: String
+        get() = raw.getString("detail")
 }
 
 data class VastuPlanImportIfcDataBuildingsItem(val raw: JSONObject) {
@@ -6425,10 +6483,6 @@ data class VastuPlanOptimizeDataPlotRegion(val raw: JSONObject) {
 }
 
 data class VastuPlotFromSurveyDataPricing(val raw: JSONObject) {
-    val attributableCostUsd: String
-        get() = raw.getString("attributableCostUsd")
-    val markupMultiplier: Int
-        get() = raw.getInt("markupMultiplier")
     val computedPriceUsd: String
         get() = raw.getString("computedPriceUsd")
     val settledChargeUsd: String
@@ -7200,6 +7254,17 @@ data class VastuScansDeleteDataDeletionReceipt(val raw: JSONObject) {
         get() = raw.getString("receiptId")
     val receiptHash: String
         get() = raw.getString("receiptHash")
+}
+
+data class VastuSingleRoomAuditDataGradedAsItem(val raw: JSONObject) {
+    val roomType: String
+        get() = raw.getString("roomType")
+    val zone: String
+        get() = raw.getString("zone")
+    val gradedAs: String
+        get() = raw.getString("gradedAs")
+    val basis: String
+        get() = raw.getString("basis")
 }
 
 data class VastuSpecializedAuditDataFindingsItem(val raw: JSONObject) {
@@ -8177,6 +8242,8 @@ data class VastuDetailedFloorPlanAuditData(override val raw: JSONObject) : Vastu
         get() = VastuDetailedFloorPlanAuditDataCompleteness(raw.getJSONObject("completeness"))
     val notAssessed: List<VastuDetailedFloorPlanAuditDataNotAssessedItem>?
         get() = if (!raw.has("notAssessed") || raw.isNull("notAssessed")) null else List(raw.getJSONArray("notAssessed").length()) { index0 -> VastuDetailedFloorPlanAuditDataNotAssessedItem((raw.getJSONArray("notAssessed").get(index0) as JSONObject)) }
+    val gradedAs: List<VastuDetailedFloorPlanAuditDataGradedAsItem>?
+        get() = if (!raw.has("gradedAs") || raw.isNull("gradedAs")) null else List(raw.getJSONArray("gradedAs").length()) { index0 -> VastuDetailedFloorPlanAuditDataGradedAsItem((raw.getJSONArray("gradedAs").get(index0) as JSONObject)) }
     val scoreNote: String?
         get() = if (!raw.has("scoreNote") || raw.isNull("scoreNote")) null else raw.getString("scoreNote")
     val merchantCatalogId: String?
@@ -8490,6 +8557,8 @@ data class VastuFloorPlanAuditData(override val raw: JSONObject) : VastuData {
         get() = if (!raw.has("textParse") || raw.isNull("textParse")) null else VastuFloorPlanAuditDataTextParse(raw.getJSONObject("textParse"))
     val notAssessed: List<VastuFloorPlanAuditDataNotAssessedItem>?
         get() = if (!raw.has("notAssessed") || raw.isNull("notAssessed")) null else List(raw.getJSONArray("notAssessed").length()) { index0 -> VastuFloorPlanAuditDataNotAssessedItem((raw.getJSONArray("notAssessed").get(index0) as JSONObject)) }
+    val gradedAs: List<VastuFloorPlanAuditDataGradedAsItem>?
+        get() = if (!raw.has("gradedAs") || raw.isNull("gradedAs")) null else List(raw.getJSONArray("gradedAs").length()) { index0 -> VastuFloorPlanAuditDataGradedAsItem((raw.getJSONArray("gradedAs").get(index0) as JSONObject)) }
     val scoreNote: String?
         get() = if (!raw.has("scoreNote") || raw.isNull("scoreNote")) null else raw.getString("scoreNote")
     val merchantCatalogId: String?
@@ -9155,6 +9224,8 @@ data class VastuPlanImportData(override val raw: JSONObject) : VastuData {
         get() = List(raw.getJSONArray("dimensions").length()) { index0 -> VastuPlanImportDataDimensionsItem((raw.getJSONArray("dimensions").get(index0) as JSONObject)) }
     val confidence: JSONObject
         get() = raw.getJSONObject("confidence")
+    val warnings: List<VastuPlanImportDataWarningsItem>?
+        get() = if (!raw.has("warnings") || raw.isNull("warnings")) null else List(raw.getJSONArray("warnings").length()) { index0 -> VastuPlanImportDataWarningsItem((raw.getJSONArray("warnings").get(index0) as JSONObject)) }
     val needsReview: List<VastuPlanImportDataNeedsReviewItem>
         get() = List(raw.getJSONArray("needsReview").length()) { index0 -> VastuPlanImportDataNeedsReviewItem((raw.getJSONArray("needsReview").get(index0) as JSONObject)) }
     val analysisReady: Boolean
@@ -9196,6 +9267,10 @@ data class VastuPlanImportDxfData(override val raw: JSONObject) : VastuData {
         get() = if (!raw.has("metresPerInputUnit") || raw.isNull("metresPerInputUnit")) null else raw.getDouble("metresPerInputUnit")
     val canonicalUnits: String?
         get() = if (!raw.has("canonicalUnits") || raw.isNull("canonicalUnits")) null else raw.getString("canonicalUnits")
+    val storeys: List<VastuPlanImportDxfDataStoreysItem>?
+        get() = if (!raw.has("storeys") || raw.isNull("storeys")) null else List(raw.getJSONArray("storeys").length()) { index0 -> VastuPlanImportDxfDataStoreysItem((raw.getJSONArray("storeys").get(index0) as JSONObject)) }
+    val warnings: List<VastuPlanImportDxfDataWarningsItem>?
+        get() = if (!raw.has("warnings") || raw.isNull("warnings")) null else List(raw.getJSONArray("warnings").length()) { index0 -> VastuPlanImportDxfDataWarningsItem((raw.getJSONArray("warnings").get(index0) as JSONObject)) }
 }
 
 data class VastuPlanImportIfcData(override val raw: JSONObject) : VastuData {
@@ -10116,6 +10191,8 @@ data class VastuScansTimelapseData(override val raw: JSONObject) : VastuData {
 data class VastuSingleRoomAuditData(override val raw: JSONObject) : VastuData {
     val input: JSONObject
         get() = raw.getJSONObject("input")
+    val gradedAs: List<VastuSingleRoomAuditDataGradedAsItem>?
+        get() = if (!raw.has("gradedAs") || raw.isNull("gradedAs")) null else List(raw.getJSONArray("gradedAs").length()) { index0 -> VastuSingleRoomAuditDataGradedAsItem((raw.getJSONArray("gradedAs").get(index0) as JSONObject)) }
     val compliance: String
         get() = raw.getString("compliance")
     val severity: String
@@ -10668,8 +10745,8 @@ object VastuContracts {
  * client methods that reach all of them, including the two escape hatches,
  * [vastu] and [vastuReference], for any op/table that doesn't have its own
  * named method). Mirrors the Vastu section of
- * `sdks/flutter/lib/src/services/astrology_service.dart` (lines 206-312) and
- * `sdks/javascript/src/client.ts` (lines 682-821).
+ * the Flutter `astrology_service.dart` (lines 206-312) and
+ * the JavaScript `client.ts` (lines 682-821).
  *
  * Vastu takes a BUILDING (plot polygon, room list, compass zone), never a
  * birth chart — do not pass birth-details params here.

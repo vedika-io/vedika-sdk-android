@@ -207,6 +207,6 @@ class ErrorHandlingTest {
         val gradle = java.io.File("build.gradle.kts").takeIf { it.isFile }?.readText()
         val version = gradle?.let { Regex("""(?m)^version\s*=\s*"([^"]+)"""").find(it)?.groupValues?.get(1) }
         val sent = server.takeRequest().getHeader("X-SDK")
-        if (version != null) assertEquals("vedika-android/$version", sent) else assertEquals("vedika-android/2.0.0", sent)
+        if (version != null) assertEquals("vedika-android/$version", sent) else assertEquals("vedika-android/2.0.1", sent)
     }
 }

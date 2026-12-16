@@ -4,7 +4,7 @@ Native Kotlin client for the [Vedika](https://vedika.io) astrology API, covering
 Vastu surface and the native AR view. OkHttp + Kotlin, with a versioned offline AR
 runtime bundled as a resource.
 
-This repository is a mirror. The source of truth is `sdks/android/` in the Vedika
+This repository is a mirror. The source of truth is the Android package in the Vedika
 monorepo.
 
 ## Install
@@ -17,7 +17,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.vedika-io:vedika-sdk-android:2.0.0")
+    implementation("com.github.vedika-io:vedika-sdk-android:2.0.1")
 }
 ```
 
@@ -26,7 +26,7 @@ from the jar filename below (`vedika-android-sdk-*.jar`, from this module's
 Gradle project name) — both are correct, just two different naming schemes for
 the same build.
 
-The published jar is `vedika-android-sdk-2.0.0.jar`, attached to each release. Build
+The published jar is `vedika-android-sdk-2.0.1.jar`, attached to each release. Build
 it yourself with an Android SDK platform 34, 35 or 36 installed (`ANDROID_HOME` or
 `ANDROID_SDK_ROOT` set), because `VastuArView` compiles against `android.jar` and the jar
 task refuses to produce an artifact without it:
@@ -44,6 +44,12 @@ the one class that touches Android framework types (`WebView`, `SensorManager`,
 Requires JDK 17.
 
 ## Changes
+
+### 2.0.1
+
+- Paid Vastu pricing models carry the price only: read `price`, `computedPriceUsd` or `settledChargeUsd`. The other pricing accessors are removed. In 2.0.0 reading one of them throws, because the API no longer sends the field.
+- New response fields: `gradedAs` on single-room and floor-plan audits, `classifiedAs` on plan-audit rooms, `warnings` on plan import.
+- Updated compass-heading code in the bundled AR runtime.
 
 ### 2.0.0 (major: some response accessors changed type)
 

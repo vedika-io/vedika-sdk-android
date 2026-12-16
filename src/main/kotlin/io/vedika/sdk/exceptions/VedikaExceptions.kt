@@ -4,11 +4,11 @@ import org.json.JSONObject
 
 /**
  * Base exception for all Vedika API errors. Mirrors
- * `sdks/flutter/lib/src/exceptions.dart`'s `VedikaApiError`.
+ * the Flutter `exceptions.dart`'s `VedikaApiError`.
  *
  * Only the 5 classes the Flutter SDK proved sufficient are ported here
  * (design note: "do not
- * build error-type parity beyond the 5 classes sdks/flutter already
+ * build error-type parity beyond the 5 classes the Flutter SDK already
  * defines"). Dart's 6th class, `VedikaSubscriptionError` (HTTP 403), is
  * intentionally NOT ported — a 403 falls through to the generic
  * [VedikaApiError] via [io.vedika.sdk.VedikaClient]'s response-status

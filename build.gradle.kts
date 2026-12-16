@@ -18,7 +18,7 @@ plugins {
 // coordinate a consumer asks for. A plain assignment would run after those -P values and overwrite
 // them, so fall back to the local defaults only when the property is absent or still "unspecified".
 group = (findProperty("group") as String?).takeUnless { it.isNullOrBlank() } ?: "io.vedika"
-version = (findProperty("version") as String?).takeUnless { it.isNullOrBlank() || it == "unspecified" } ?: "2.0.0"
+version = (findProperty("version") as String?).takeUnless { it.isNullOrBlank() || it == "unspecified" } ?: "2.0.1"
 
 repositories {
     mavenCentral()

@@ -2,7 +2,7 @@ package io.vedika.sdk
 
 /**
  * Configuration for the Vedika Intelligence API client. Mirrors
- * `sdks/flutter/lib/src/config.dart`.
+ * the Flutter `config.dart`.
  */
 data class VedikaConfig(
     /** Your Vedika API key (format: `vk_live_*` or `vk_ent_*`). */
